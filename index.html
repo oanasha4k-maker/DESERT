@@ -1,15 +1,964 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FF MACRO PRO™ — Premium Sensitivity Tool | by ANAS SAKA</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Desert Panel — SENSI XITR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#040609;color:#fff;font-family:monospace;min-height:100vh;overflow-x:hidden;}
+input,button{font-family:monospace;}
+button{cursor:pointer;border:none;outline:none;}
+
+/* ── ANIMATIONS ── */
+@keyframes rgbText{
+  0%{color:#ff0000;text-shadow:0 0 20px #ff000088;}
+  16%{color:#ff8800;text-shadow:0 0 20px #ff880088;}
+  33%{color:#ffff00;text-shadow:0 0 20px #ffff0066;}
+  50%{color:#00ff88;text-shadow:0 0 20px #00ff8888;}
+  66%{color:#00ffff;text-shadow:0 0 20px #00ffff88;}
+  83%{color:#aa00ff;text-shadow:0 0 20px #aa00ff88;}
+  100%{color:#ff0000;text-shadow:0 0 20px #ff000088;}
+}
+@keyframes borderRGB{
+  0%{border-color:#ff0000;box-shadow:0 0 18px #ff000055,inset 0 0 12px rgba(255,0,0,0.03);}
+  16%{border-color:#ff8800;box-shadow:0 0 18px #ff880055,inset 0 0 12px rgba(255,136,0,0.03);}
+  33%{border-color:#ffff00;box-shadow:0 0 18px #ffff0044,inset 0 0 12px rgba(255,255,0,0.03);}
+  50%{border-color:#00ff88;box-shadow:0 0 18px #00ff8855,inset 0 0 12px rgba(0,255,136,0.03);}
+  66%{border-color:#00ffff;box-shadow:0 0 18px #00ffff55,inset 0 0 12px rgba(0,255,255,0.03);}
+  83%{border-color:#8800ff;box-shadow:0 0 18px #8800ff55,inset 0 0 12px rgba(136,0,255,0.03);}
+  100%{border-color:#ff0000;box-shadow:0 0 18px #ff000055,inset 0 0 12px rgba(255,0,0,0.03);}
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-6px);}80%{transform:translateX(6px);}}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(16px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes glitch{0%{text-shadow:2px 0 #ff0000,-2px 0 #00ffff;}25%{text-shadow:-2px 0 #ff0000,2px 0 #00ffff;}50%{text-shadow:2px 2px #ff0000,-2px -2px #00ffff;}75%{text-shadow:-2px 2px #ff0000,2px -2px #00ffff;}100%{text-shadow:2px 0 #ff0000,-2px 0 #00ffff;}}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-40px) scale(1.15);}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-40px,30px) scale(0.85);}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,50px) scale(1.1);}}
+@keyframes scanline{0%{transform:translateY(-100%);}100%{transform:translateY(100vh);}}
+@keyframes scanToggle{0%{transform:translateX(-100%);}100%{transform:translateX(200%);}}
+@keyframes progressRGB{
+  0%{background:linear-gradient(90deg,#ff0000,#ff8800,#ffff00);}
+  33%{background:linear-gradient(90deg,#00ff88,#00ffff,#0088ff);}
+  66%{background:linear-gradient(90deg,#8800ff,#ff00ff,#ff0000);}
+  100%{background:linear-gradient(90deg,#ff0000,#ff8800,#ffff00);}
+}
+@keyframes introFadeIn{from{opacity:0;transform:scale(0.7);}to{opacity:1;transform:scale(1);}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px #ff0000,0 0 40px #ff000044;}33%{box-shadow:0 0 20px #00ff88,0 0 40px #00ff8844;}66%{box-shadow:0 0 20px #00ffff,0 0 40px #00ffff44;}}
+
+.rgb-text{animation:rgbText 3s linear infinite;}
+.rgb-border{animation:borderRGB 3s linear infinite;border:2px solid;}
+.glitch{animation:glitch 0.35s ease infinite;}
+.spin-anim{animation:spin 1s linear infinite;}
+.blink-anim{animation:blink 1s ease-in-out infinite;}
+.shake-anim{animation:shake 0.45s ease;}
+.fade-up{animation:fadeInUp 0.4s ease forwards;}
+.float1{animation:float1 7s ease-in-out infinite;}
+.float2{animation:float2 8s ease-in-out infinite;}
+.float3{animation:float3 9s ease-in-out infinite;}
+.pulse-rgb{animation:pulseGlow 2s linear infinite;}
+
+/* Grid bg */
+.grid-bg{
+  background-image:linear-gradient(rgba(0,255,255,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,255,0.035) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+/* Scanline */
+.scanline{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(transparent,rgba(0,255,255,0.12),transparent);
+  animation:scanline 5s linear infinite;
+  pointer-events:none;z-index:9999;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;position:relative;}
+.screen.active{display:flex;}
+.bg-fixed{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ── TOGGLE SWITCH ── */
+.toggle-wrap{position:relative;flex-shrink:0;width:60px;height:30px;border-radius:99px;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);outline:none;}
+.toggle-knob{position:absolute;top:3px;width:22px;height:22px;border-radius:50%;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+.toggle-label{position:absolute;inset:0;display:flex;align-items:center;font-size:7px;font-weight:900;letter-spacing:0.1em;font-family:monospace;pointer-events:none;user-select:none;transition:all 0.3s;}
+.toggle-scan{position:absolute;inset:0;border-radius:99px;animation:scanToggle 1.5s linear infinite;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#040609;}
+::-webkit-scrollbar-thumb{background:#00ffff22;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- SCANLINE -->
+<div class="scanline"></div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 1 — INTRO
+════════════════════════════════════════════ -->
+<div id="screen-intro" class="screen active flex-col items-center justify-center" style="flex-direction:column;align-items:center;justify-content:center;">
+
+  <!-- RGB BG -->
+  <div class="bg-fixed" style="background:#040609;"></div>
+  <div class="bg-fixed grid-bg" style="opacity:0.3;"></div>
+  <div class="float1 bg-fixed" style="top:-120px;left:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#ff0080,transparent 70%);opacity:0.2;"></div>
+  <div class="float2 bg-fixed" style="top:10%;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#00ffff,transparent 70%);opacity:0.15;"></div>
+  <div class="float3 bg-fixed" style="bottom:-100px;left:20%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#8800ff,transparent 70%);opacity:0.1;"></div>
+  <div class="float1 bg-fixed" style="bottom:10%;right:5%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ff8800,transparent 70%);opacity:0.15;animation-direction:reverse;"></div>
+
+  <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:0 24px;max-width:340px;width:100%;">
+
+    <!-- Photo Ring -->
+    <div id="intro-photo" style="opacity:0;transform:scale(0.5);transition:all 0.7s;">
+      <div style="position:relative;width:136px;height:136px;margin:0 auto;">
+        <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff0000,#ff8800,#ffff00,#00ff00,#00ffff,#0088ff,#8800ff,#ff00ff,#ff0000);animation:spin 2.5s linear infinite;"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff0000,#ff8800,#ffff00,#00ff00,#00ffff,#0088ff,#8800ff,#ff00ff,#ff0000);animation:spin 2.5s linear infinite;filter:blur(10px);opacity:0.6;"></div>
+        <div style="position:absolute;inset:4px;border-radius:50%;overflow:hidden;border:2px solid #000;">
+          <img src="https://i.ibb.co/LDw62Ww1/Picsart-25-06-09-01-20-47-927.jpg" alt="SENSI XITR" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://placehold.co/128x128/040609/00ffff?text=SX'"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div id="intro-name" style="opacity:0;transform:translateY(24px);transition:all 0.7s 0.2s;">
+      <div style="font-size:9px;letter-spacing:0.5em;color:#444;text-transform:uppercase;margin-bottom:4px;">MADE BY</div>
+      <div class="rgb-text glitch" style="font-size:30px;font-weight:900;letter-spacing:0.25em;text-transform:uppercase;">SENSI XITR</div>
+      <div style="font-size:10px;letter-spacing:0.4em;color:#333;margin-top:5px;text-transform:uppercase;">◈ DESERT PANEL ◈</div>
+    </div>
+
+    <!-- Status line -->
+    <div id="intro-status" style="font-size:10px;color:#00ff88;letter-spacing:0.06em;min-height:16px;opacity:0;transition:opacity 0.5s;"></div>
+
+    <!-- Progress bar -->
+    <div id="intro-bar-wrap" style="width:100%;opacity:0;transition:opacity 0.5s;">
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:#444;margin-bottom:6px;letter-spacing:0.1em;">
+        <span>SYSTEM BOOT</span>
+        <span id="intro-pct" class="rgb-text" style="font-weight:700;">0%</span>
+      </div>
+      <div style="height:5px;background:#111;border-radius:99px;overflow:hidden;border:1px solid #1a1a2e;">
+        <div id="intro-bar" style="height:100%;border-radius:99px;width:0%;background:linear-gradient(90deg,#ff0000,#ff8800,#ffff00,#00ff00,#00ffff,#8800ff);box-shadow:0 0 14px #00ffff88;transition:width 0.08s linear;"></div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div id="intro-dots" style="display:flex;gap:20px;opacity:0;transition:opacity 0.5s;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="blink-anim" style="width:6px;height:6px;border-radius:50%;background:#00ff88;"></div>
+        <span style="font-size:8px;color:#444;letter-spacing:0.12em;">SECURE</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="blink-anim" style="width:6px;height:6px;border-radius:50%;background:#00ffff;animation-delay:0.3s;"></div>
+        <span style="font-size:8px;color:#444;letter-spacing:0.12em;">BYPASS</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="blink-anim" style="width:6px;height:6px;border-radius:50%;background:#ff00ff;animation-delay:0.6s;"></div>
+        <span style="font-size:8px;color:#444;letter-spacing:0.12em;">ACTIVE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 2 — DEVICE SELECT
+════════════════════════════════════════════ -->
+<div id="screen-device" class="screen" style="flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 16px 40px;overflow-y:auto;">
+
+  <div class="bg-fixed" style="background:#040609;"></div>
+  <div class="bg-fixed grid-bg" style="opacity:0.3;"></div>
+  <div class="float1 bg-fixed" style="top:-120px;left:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#ff0080,transparent 70%);opacity:0.2;"></div>
+  <div class="float2 bg-fixed" style="top:10%;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#00ffff,transparent 70%);opacity:0.15;"></div>
+
+  <div id="device-content" style="position:relative;z-index:10;width:100%;max-width:400px;opacity:0;transform:translateY(30px);transition:all 0.6s;">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#0a0c1688;border:1px solid #00ffff22;border-radius:99px;padding:4px 14px;margin-bottom:10px;">
+        <div class="blink-anim" style="width:6px;height:6px;border-radius:50%;background:#00ff88;"></div>
+        <span style="font-size:9px;color:#00ff88;letter-spacing:0.3em;text-transform:uppercase;">STEP 1 / 3 — SELECT DEVICE</span>
+      </div>
+      <div class="rgb-text" style="font-size:24px;font-weight:900;letter-spacing:0.2em;">DESERT PANEL</div>
+      <div style="font-size:10px;color:#555;margin-top:4px;letter-spacing:0.12em;">SELECT YOUR DEVICE TO CONTINUE</div>
+    </div>
+
+    <!-- Offer Banner -->
+    <div style="margin-bottom:12px;border-radius:10px;padding:7px 12px;background:linear-gradient(90deg,#ff000022,#ff880022,#ff000022);border:1px solid #ff444433;display:flex;align-items:center;justify-content:center;gap:8px;">
+      <div class="blink-anim" style="width:7px;height:7px;border-radius:50%;background:#ff4444;flex-shrink:0;"></div>
+      <span style="font-size:9px;color:#ff8844;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;">🔥 LIMITED TIME OFFER — Original ₹900 — Upto 69% OFF!</span>
+      <div class="blink-anim" style="width:7px;height:7px;border-radius:50%;background:#ff4444;flex-shrink:0;"></div>
+    </div>
+
+    <!-- Device Grid -->
+    <div class="rgb-border" style="border-radius:20px;padding:14px;background:#080a1490;backdrop-filter:blur(20px);">
+      <div id="device-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div style="margin-top:12px;background:#ff000008;border:1px solid #ff000025;border-radius:10px;padding:8px 12px;">
+      <div style="font-size:8px;color:#444;line-height:1.7;letter-spacing:0.03em;">
+        <span style="color:#ff4444;font-weight:700;">⚠ DISCLAIMER: </span>
+        This tool is strictly for educational purposes only. We are not responsible for any damage, virus infection, account ban, data loss, scam, or any harm caused to your device or account. Any misuse or illegal activity is solely the user's responsibility. Use at your own risk.
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:8px;color:#1e2030;letter-spacing:0.2em;">🔐 DESERT PANEL • BY SENSI XITR</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 3 — KEY VERIFICATION
+════════════════════════════════════════════ -->
+<div id="screen-key" class="screen" style="flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;">
+
+  <div class="bg-fixed" style="background:#040609;"></div>
+  <div class="bg-fixed grid-bg" style="opacity:0.3;"></div>
+  <div class="float1 bg-fixed" style="top:-120px;left:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#ff0080,transparent 70%);opacity:0.2;"></div>
+  <div class="float2 bg-fixed" style="top:10%;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#00ffff,transparent 70%);opacity:0.15;"></div>
+
+  <div id="key-content" style="position:relative;z-index:10;width:100%;max-width:400px;opacity:0;transform:translateY(30px);transition:all 0.6s;">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#0a0c1688;border:1px solid #00ffff22;border-radius:99px;padding:4px 14px;margin-bottom:10px;">
+        <div class="blink-anim" style="width:6px;height:6px;border-radius:50%;background:#00ffff;"></div>
+        <span style="font-size:9px;color:#00ffff;letter-spacing:0.3em;text-transform:uppercase;">STEP 2 / 3 — KEY VERIFICATION</span>
+      </div>
+      <div class="rgb-text" style="font-size:22px;font-weight:900;letter-spacing:0.2em;">ENTER ACCESS KEY</div>
+    </div>
+
+    <div id="key-card" class="rgb-border" style="border-radius:18px;padding:18px;background:#080a1490;backdrop-filter:blur(20px);">
+
+      <!-- Device info row -->
+      <div id="key-device-row" style="display:flex;align-items:center;gap:12px;border-radius:12px;padding:10px 14px;margin-bottom:16px;">
+        <!-- photo -->
+        <div id="key-photo-wrap" style="width:50px;height:50px;border-radius:50%;overflow:hidden;flex-shrink:0;">
+          <img src="https://i.ibb.co/LDw62Ww1/Picsart-25-06-09-01-20-47-927.jpg" alt="SENSI XITR" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://placehold.co/50x50/040609/00ffff?text=SX'"/>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:9px;color:#555;letter-spacing:0.1em;">DEVICE SELECTED</div>
+          <div id="key-dev-name" style="font-size:15px;font-weight:800;letter-spacing:0.05em;"></div>
+          <div style="font-size:9px;color:#444;margin-top:2px;">Enter activation key below</div>
+        </div>
+        <!-- Price badge -->
+        <div style="text-align:center;flex-shrink:0;">
+          <div id="key-offer-badge" style="background:linear-gradient(135deg,#ff4444,#ff8800);border-radius:6px;padding:2px 6px;margin-bottom:3px;font-size:8px;color:#fff;font-weight:900;box-shadow:0 0 8px #ff444466;"></div>
+          <div id="key-orig-price" style="font-size:8px;color:#444;text-decoration:line-through;"></div>
+          <div id="key-offer-price" style="font-size:14px;font-weight:900;"></div>
+        </div>
+      </div>
+
+      <!-- Label -->
+      <div id="key-label" style="font-size:9px;color:#555;letter-spacing:0.2em;margin-bottom:7px;text-transform:uppercase;">🗝️ Activation Key</div>
+
+      <!-- Input -->
+      <div style="position:relative;margin-bottom:14px;">
+        <input id="key-input" type="text" placeholder="DEVICE@XXXXXXXX" style="width:100%;background:#05070f;border:1.5px solid #00ffff55;border-radius:10px;padding:11px 44px 11px 14px;color:#fff;font-family:monospace;font-size:13px;letter-spacing:0.15em;outline:none;transition:all 0.3s;box-sizing:border-box;"/>
+        <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:18px;">🗝️</span>
+      </div>
+
+      <!-- Scanning status -->
+      <div id="key-scanning" style="display:none;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;background:#00ffff11;border:1px solid #00ffff33;border-radius:8px;" class="fade-up">
+        <div class="spin-anim" style="width:13px;height:13px;border:2px solid #00ffff;border-top-color:transparent;border-radius:50%;flex-shrink:0;"></div>
+        <span style="font-size:10px;color:#00ffff;letter-spacing:0.1em;">SCANNING KEY... VERIFYING...</span>
+      </div>
+
+      <!-- Error -->
+      <div id="key-error" style="display:none;margin-bottom:12px;padding:8px 12px;background:#ff444411;border:1px solid #ff444433;border-radius:8px;font-size:10px;color:#ff6666;letter-spacing:0.05em;"></div>
+
+      <!-- Verify Button -->
+      <button id="key-btn" onclick="verifyKey()" style="width:100%;padding:12px;border-radius:10px;font-family:monospace;font-weight:900;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;background:linear-gradient(135deg,#00ffff,#00ffff99);color:#fff;transition:all 0.3s;box-shadow:0 0 22px #00ffff44;opacity:0.4;">
+        🔓 VERIFY KEY
+      </button>
+
+      <!-- Buy CTA -->
+      <div id="key-buy-cta" style="margin-top:12px;border-radius:10px;padding:10px 12px;text-align:center;">
+        <div style="font-size:8px;color:#555;margin-bottom:4px;letter-spacing:0.1em;">DON'T HAVE A KEY?</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;">
+          <span style="font-size:9px;color:#555;text-decoration:line-through;" id="key-cta-orig">₹900</span>
+          <span id="key-cta-price" style="font-size:16px;font-weight:900;"></span>
+          <span id="key-cta-badge" style="background:linear-gradient(135deg,#ff4444,#ff8800);border-radius:6px;padding:2px 6px;font-size:8px;color:#fff;font-weight:900;"></span>
+        </div>
+        <a href="https://instagram.com/prvr_arham" target="_blank" rel="noreferrer" id="key-cta-btn" style="display:inline-block;padding:6px 18px;border-radius:8px;color:#fff;font-family:monospace;font-weight:900;font-size:9px;letter-spacing:0.15em;text-decoration:none;">
+          🛒 BUY NOW — @prvr_arham
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 4 — LOGIN
+════════════════════════════════════════════ -->
+<div id="screen-login" class="screen" style="flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto;">
+
+  <div class="bg-fixed" style="background:#040609;"></div>
+  <div class="bg-fixed grid-bg" style="opacity:0.3;"></div>
+  <div class="float1 bg-fixed" style="top:-120px;left:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#ff0080,transparent 70%);opacity:0.2;"></div>
+  <div class="float2 bg-fixed" style="top:10%;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#00ffff,transparent 70%);opacity:0.15;"></div>
+
+  <div id="login-content" style="position:relative;z-index:10;width:100%;max-width:400px;opacity:0;transform:translateY(30px) scale(0.95);transition:all 0.7s;">
+
+    <!-- Profile -->
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="position:relative;width:94px;height:94px;margin:0 auto 12px;">
+        <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff0000,#ff8800,#ffff00,#00ff00,#00ffff,#8800ff,#ff0000);animation:spin 2.5s linear infinite;"></div>
+        <div style="position:absolute;inset:3px;border-radius:50%;overflow:hidden;">
+          <img src="https://i.ibb.co/LDw62Ww1/Picsart-25-06-09-01-20-47-927.jpg" alt="SENSI XITR" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://placehold.co/88x88/040609/00ffff?text=SX'"/>
+        </div>
+      </div>
+      <div class="rgb-text" style="font-size:22px;font-weight:900;letter-spacing:0.2em;">SENSI XITR</div>
+      <div style="font-size:9px;color:#444;letter-spacing:0.3em;margin-top:4px;">◈ DESERT PANEL ◈</div>
+    </div>
+
+    <div class="rgb-border" style="border-radius:18px;padding:18px;background:#080a1490;backdrop-filter:blur(20px);">
+
+      <!-- Verified badge -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#00ff8811;border:1px solid #00ff8833;border-radius:10px;padding:8px 12px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="blink-anim" style="width:8px;height:8px;border-radius:50%;background:#00ff88;"></div>
+          <span style="font-size:10px;color:#00ff88;font-weight:700;letter-spacing:0.1em;">✓ KEY VERIFIED — ACCESS GRANTED</span>
+        </div>
+        <span style="font-size:9px;color:#444;">3/3</span>
+      </div>
+
+      <!-- Device row -->
+      <div id="login-device-row" style="display:flex;align-items:center;gap:10px;border-radius:10px;padding:8px 12px;margin-bottom:16px;">
+        <div id="login-dev-logo" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:900;font-size:12px;"></div>
+        <div>
+          <div style="font-size:9px;color:#555;">AUTHENTICATED DEVICE</div>
+          <div id="login-dev-name" style="font-size:13px;font-weight:700;"></div>
+        </div>
+      </div>
+
+      <!-- Enter button -->
+      <button onclick="showMain()" style="width:100%;padding:14px;background:linear-gradient(135deg,#00ffff,#7c3aed,#ff00ff);border-radius:12px;font-family:monospace;font-weight:900;font-size:13px;letter-spacing:0.25em;color:#fff;box-shadow:0 0 32px #00ffff44;margin-bottom:18px;transition:transform 0.2s,box-shadow 0.2s;"
+        onmouseover="this.style.transform='scale(1.03)';this.style.boxShadow='0 0 44px #00ffff66';"
+        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 0 32px #00ffff44';">
+        ⚡ ENTER PANEL
+      </button>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="flex:1;height:1px;background:#ffffff0f;"></div>
+        <span style="font-size:8px;color:#333;letter-spacing:0.2em;">SUPPORT & CONTACT</span>
+        <div style="flex:1;height:1px;background:#ffffff0f;"></div>
+      </div>
+
+      <!-- Contacts -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="https://instagram.com/phising.attaker" target="_blank" rel="noreferrer" class="contact-link" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#ff44440e;border:1px solid #ff44442a;border-radius:10px;text-decoration:none;transition:all 0.2s;"
+          onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 0 16px #ff444433';"
+          onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';">
+          <div style="width:32px;height:32px;border-radius:8px;background:#ff44441a;border:1px solid #ff444433;display:flex;align-items:center;justify-content:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#ff4444" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#ff4444" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#ff4444"/></svg>
+          </div>
+          <div style="flex:1;"><div style="font-size:8px;color:#444;letter-spacing:0.15em;">HELP</div><div style="font-size:12px;font-weight:700;color:#ff4444;">@phising.attaker</div></div>
+          <div style="font-size:11px;color:#333;">↗</div>
+        </a>
+        <a href="https://instagram.com/prvr_arham" target="_blank" rel="noreferrer" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#00ff880e;border:1px solid #00ff882a;border-radius:10px;text-decoration:none;transition:all 0.2s;"
+          onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 0 16px #00ff8833';"
+          onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';">
+          <div style="width:32px;height:32px;border-radius:8px;background:#00ff881a;border:1px solid #00ff8833;display:flex;align-items:center;justify-content:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#00ff88" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#00ff88" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#00ff88"/></svg>
+          </div>
+          <div style="flex:1;"><div style="font-size:8px;color:#444;letter-spacing:0.15em;">BUY KEY</div><div style="font-size:12px;font-weight:700;color:#00ff88;">@prvr_arham</div></div>
+          <div style="font-size:11px;color:#333;">↗</div>
+        </a>
+        <a href="https://instagram.com/naitik04_" target="_blank" rel="noreferrer" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#ff88000e;border:1px solid #ff88002a;border-radius:10px;text-decoration:none;transition:all 0.2s;"
+          onmouseover="this.style.transform='scale(1.02)';this.style.boxShadow='0 0 16px #ff880033';"
+          onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';">
+          <div style="width:32px;height:32px;border-radius:8px;background:#ff88001a;border:1px solid #ff880033;display:flex;align-items:center;justify-content:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#ff8800" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#ff8800" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#ff8800"/></svg>
+          </div>
+          <div style="flex:1;"><div style="font-size:8px;color:#444;letter-spacing:0.15em;">QUESTIONS</div><div style="font-size:12px;font-weight:700;color:#ff8800;">@naitik04_</div></div>
+          <div style="font-size:11px;color:#333;">↗</div>
+        </a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:8px;color:#1e2030;letter-spacing:0.2em;">🔐 DESERT PANEL v3.0 • SENSI XITR</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 5 — MAIN PANEL
+════════════════════════════════════════════ -->
+<div id="screen-main" class="screen" style="flex-direction:column;padding-top:16px;padding-bottom:40px;padding-left:14px;padding-right:14px;overflow-y:auto;">
+
+  <div class="bg-fixed" style="background:#040609;"></div>
+  <div class="bg-fixed grid-bg" style="opacity:0.3;"></div>
+  <div class="float1 bg-fixed" style="top:-120px;left:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#ff0080,transparent 70%);opacity:0.2;"></div>
+  <div class="float2 bg-fixed" style="top:10%;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#00ffff,transparent 70%);opacity:0.15;"></div>
+  <div class="float3 bg-fixed" style="bottom:-100px;left:20%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#8800ff,transparent 70%);opacity:0.1;"></div>
+
+  <div id="main-content" style="position:relative;z-index:10;max-width:400px;margin:0 auto;width:100%;opacity:0;transform:translateY(30px);transition:all 0.7s;">
+
+    <!-- HEADER -->
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;border-radius:50%;border:2.5px solid #00ffff;overflow:hidden;box-shadow:0 0 14px #00ffff66;">
+          <img src="https://i.ibb.co/LDw62Ww1/Picsart-25-06-09-01-20-47-927.jpg" alt="SENSI XITR" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://placehold.co/40x40/040609/00ffff?text=SX'"/>
+        </div>
+        <div style="text-align:left;">
+          <div style="font-size:8px;color:#555;letter-spacing:0.2em;">MADE BY</div>
+          <div class="rgb-text" style="font-size:14px;font-weight:900;letter-spacing:0.15em;">SENSI XITR</div>
+        </div>
+      </div>
+      <div style="font-size:20px;font-weight:900;color:#fff;letter-spacing:0.15em;">🏜️ DESERT PANEL</div>
+      <div id="main-dev-subtitle" style="font-size:9px;color:#555;letter-spacing:0.2em;margin-top:3px;"></div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="rgb-border" style="border-radius:12px;padding:10px 14px;background:#080a1490;backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div id="stat-dot" class="blink-anim" style="width:7px;height:7px;border-radius:50%;background:#333;"></div>
+        <span id="stat-text" style="font-size:9px;color:#666;">0/6 ACTIVE</span>
+      </div>
+      <div style="flex:1;margin:0 12px;">
+        <div style="height:3px;background:#111;border-radius:99px;overflow:hidden;">
+          <div id="stat-bar" style="height:100%;border-radius:99px;transition:width 0.5s;width:0%;background:linear-gradient(90deg,#00ffff,#7c3aed,#ff00ff);"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <div id="stat-dev-photo" style="width:18px;height:18px;border-radius:50%;overflow:hidden;border:1.5px solid #00ffff;box-shadow:0 0 8px #00ffff55;">
+          <img src="https://i.ibb.co/LDw62Ww1/Picsart-25-06-09-01-20-47-927.jpg" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://placehold.co/18x18/040609/00ffff?text=SX'"/>
+        </div>
+        <span id="stat-dev-name" style="font-size:9px;color:#00ffff;"></span>
+      </div>
+    </div>
+
+    <!-- FEATURES PANEL -->
+    <div class="rgb-border" style="border-radius:18px;padding:14px;background:#080a1490;backdrop-filter:blur(20px);margin-bottom:14px;" id="features-panel">
+
+      <!-- BYPASS SECTION -->
+      <div class="section-header" data-color="#00f0ff">
+        <span>🛡️</span>
+        <span style="font-size:9px;font-weight:900;letter-spacing:0.3em;color:#00f0ff;text-transform:uppercase;">BYPASS SYSTEM</span>
+        <div style="flex:1;height:1px;background:#00f0ff25;"></div>
+        <div class="blink-anim" style="width:5px;height:5px;border-radius:50%;background:#00f0ff;opacity:0.7;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">
+        <div id="card-bypass_std" class="feat-card" data-id="bypass_std"></div>
+        <div id="card-bypass_v2" class="feat-card" data-id="bypass_v2"></div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="section-arrow" data-color="#00f0ff"></div>
+
+      <!-- ANTI SECURITY SECTION -->
+      <div class="section-header" data-color="#10b981" style="margin-top:6px;">
+        <span>🔒</span>
+        <span style="font-size:9px;font-weight:900;letter-spacing:0.3em;color:#10b981;text-transform:uppercase;">ANTI SECURITY</span>
+        <div style="flex:1;height:1px;background:#10b98125;"></div>
+        <div class="blink-anim" style="width:5px;height:5px;border-radius:50%;background:#10b981;opacity:0.7;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">
+        <div id="card-anti_blacklist" class="feat-card" data-id="anti_blacklist"></div>
+        <div id="card-anti_ban" class="feat-card" data-id="anti_ban"></div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="section-arrow" data-color="#10b981"></div>
+
+      <!-- COMBAT SECTION -->
+      <div class="section-header" data-color="#f97316" style="margin-top:6px;">
+        <span>🎯</span>
+        <span style="font-size:9px;font-weight:900;letter-spacing:0.3em;color:#f97316;text-transform:uppercase;">COMBAT</span>
+        <div style="flex:1;height:1px;background:#f9731625;"></div>
+        <div class="blink-anim" style="width:5px;height:5px;border-radius:50%;background:#f97316;opacity:0.7;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px;">
+        <div id="card-aimbot" class="feat-card" data-id="aimbot"></div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="section-arrow" data-color="#f97316"></div>
+
+      <!-- EXECUTION SECTION -->
+      <div class="section-header" data-color="#ec4899" style="margin-top:6px;">
+        <span>▶</span>
+        <span style="font-size:9px;font-weight:900;letter-spacing:0.3em;color:#ec4899;text-transform:uppercase;">EXECUTION</span>
+        <div style="flex:1;height:1px;background:#ec489925;"></div>
+        <div class="blink-anim" style="width:5px;height:5px;border-radius:50%;background:#ec4899;opacity:0.7;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div id="card-ff_config" class="feat-card" data-id="ff_config"></div>
+      </div>
+    </div>
+
+    <!-- APPLY BUTTON -->
+    <div style="margin-bottom:14px;">
+      <button id="apply-btn" onclick="handleApply()" style="width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,#00ffff,#7c3aed,#ff00ff);border:none;color:#fff;font-family:monospace;font-weight:900;font-size:13px;letter-spacing:0.25em;text-transform:uppercase;box-shadow:0 0 30px #00ffff44,0 0 60px #7c3aed22;opacity:0.35;cursor:not-allowed;transition:all 0.4s;">
+        ⚡ APPLY ALL SETTINGS
+      </button>
+
+      <!-- Update message -->
+      <div id="update-msg" style="display:none;margin-top:10px;background:linear-gradient(135deg,#ff880015,#ffcc0010);border:1px solid #ff880040;border-radius:12px;padding:14px 16px;text-align:center;" class="fade-up">
+        <div style="font-size:16px;margin-bottom:6px;">⚠️</div>
+        <div style="font-size:12px;font-weight:900;color:#ff8800;letter-spacing:0.1em;margin-bottom:4px;">CHECK UPDATE AND THEN USE</div>
+        <div style="font-size:9px;color:#ff880099;margin-bottom:10px;letter-spacing:0.05em;">Always check for latest updates before using the panel</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;height:1px;background:#ff880022;"></div>
+          <span style="font-size:8px;color:#555;letter-spacing:0.2em;">UPDATES</span>
+          <div style="flex:1;height:1px;background:#ff880022;"></div>
+        </div>
+        <a href="https://instagram.com/phising.attaker" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 18px;background:#ff880015;border:1px solid #ff880040;border-radius:99px;text-decoration:none;font-family:monospace;font-weight:700;font-size:11px;color:#ff8800;letter-spacing:0.1em;transition:all 0.2s;"
+          onmouseover="this.style.background='#ff880028';this.style.boxShadow='0 0 16px #ff880044';"
+          onmouseout="this.style.background='#ff880015';this.style.boxShadow='none';">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#ff8800" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#ff8800" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="#ff8800"/></svg>
+          @phising.attaker
+        </a>
+      </div>
+
+      <!-- Report -->
+      <div id="report-box" style="display:none;margin-top:10px;background:#080a1490;border:1px solid #00ff8818;border-radius:12px;padding:12px 14px;" class="fade-up">
+        <div style="font-size:9px;color:#00ff88;font-weight:700;letter-spacing:0.2em;text-align:center;margin-bottom:10px;">✓ CONFIG INJECTION REPORT</div>
+        <div id="report-list"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="text-align:center;">
+      <div style="font-size:8px;color:#1e2030;letter-spacing:0.2em;margin-bottom:8px;">🔐 DESERT PANEL • SENSI XITR • ENCRYPTED & SECURED</div>
+      <div style="display:flex;justify-content:center;gap:16px;">
+        <a href="https://instagram.com/phising.attaker" target="_blank" rel="noreferrer" style="font-size:8px;color:#ff4444;text-decoration:none;letter-spacing:0.1em;opacity:0.5;">HELP</a>
+        <a href="https://instagram.com/prvr_arham" target="_blank" rel="noreferrer" style="font-size:8px;color:#00ff88;text-decoration:none;letter-spacing:0.1em;opacity:0.5;">BUY</a>
+        <a href="https://instagram.com/naitik04_" target="_blank" rel="noreferrer" style="font-size:8px;color:#ff8800;text-decoration:none;letter-spacing:0.1em;opacity:0.5;">Q&A</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+// ── DATA ──
+const DEVICES = [
+  {id:"vivo",     name:"Vivo",     color:"#00bfff", key:"VIVO@XIT01",     logo:"V",  orig:900, offer:399, pct:56},
+  {id:"motorola", name:"Motorola", color:"#ff6600", key:"MOTOG@XIT03",    logo:"M",  orig:900, offer:349, pct:61},
+  {id:"samsung",  name:"Samsung",  color:"#1a73e8", key:"SAMSUNG@XIT04",  logo:"S",  orig:900, offer:499, pct:45},
+  {id:"realme",   name:"Realme",   color:"#ffcc00", key:"REALME@XIT02",   logo:"R",  orig:900, offer:299, pct:67},
+  {id:"redmi",    name:"Redmi",    color:"#ff4444", key:"ULTRADARK@2026", logo:"Re", orig:900, offer:329, pct:63},
+  {id:"mi",       name:"Mi",       color:"#ff8800", key:"ULTRADARK@2026", logo:"Mi", orig:900, offer:279, pct:69},
+  {id:"oneplus",  name:"OnePlus",  color:"#f5010c", key:"ULTRADARK@2026", logo:"1+", orig:900, offer:379, pct:58},
+  {id:"iqoo",     name:"iQOO",     color:"#9b59b6", key:"ULTRADARK@2026", logo:"iQ", orig:900, offer:319, pct:65},
+];
+
+const FEATURES = [
+  {id:"bypass_std",     label:"Standard Bypass",    sub:"Bypass System v1.0",       accent:"#00f0ff", on:false, status:"idle"},
+  {id:"bypass_v2",      label:"Bypass 2.0",          sub:"Advanced Bypass Protocol", accent:"#7c3aed", on:false, status:"idle"},
+  {id:"anti_blacklist", label:"Anti-Blacklist",       sub:"Blacklist Shield Active",  accent:"#10b981", on:false, status:"idle"},
+  {id:"anti_ban",       label:"Anti-Ban Protection",  sub:"Account Guard System",     accent:"#06b6d4", on:false, status:"idle"},
+  {id:"aimbot",         label:"Desert Eagle Aimbot",  sub:"90% Accuracy Mode",        accent:"#f97316", on:false, status:"idle"},
+  {id:"ff_config",      label:"FF Config Run",        sub:"Config Execution Engine",  accent:"#ec4899", on:false, status:"idle"},
+];
+
+const FAIL_IDS = ["bypass_v2","anti_ban"];
+let selectedDevice = null;
+let keyAttempts = 0;
+let isApplying = false;
+let isDone = false;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand  = n  => Math.floor(Math.random() * n);
+
+// ── SHOW SCREEN ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+// ── INTRO ──
+(function initIntro() {
+  const lines = [
+    "► INITIALIZING CORE MODULES...",
+    "► LOADING BYPASS PROTOCOLS...",
+    "► ENCRYPTING CONNECTION...",
+    "► VERIFYING SECURITY LAYER...",
+    "✓ ALL SYSTEMS OPERATIONAL",
+  ];
+  let prog = 0, lineIdx = 0;
+  const photo = document.getElementById('intro-photo');
+  const name  = document.getElementById('intro-name');
+  const stat  = document.getElementById('intro-status');
+  const barW  = document.getElementById('intro-bar-wrap');
+  const bar   = document.getElementById('intro-bar');
+  const pct   = document.getElementById('intro-pct');
+  const dots  = document.getElementById('intro-dots');
+
+  setTimeout(() => { photo.style.opacity='1'; photo.style.transform='scale(1)'; }, 300);
+  setTimeout(() => { name.style.opacity='1';  name.style.transform='translateY(0)'; }, 500);
+  setTimeout(() => { stat.style.opacity='1';  barW.style.opacity='1'; }, 1100);
+  setTimeout(() => { dots.style.opacity='1'; }, 2000);
+
+  const pi = setInterval(() => {
+    prog += 1.6;
+    if (prog >= 100) { prog = 100; clearInterval(pi); }
+    bar.style.width = prog + '%';
+    pct.textContent = Math.round(prog) + '%';
+  }, 80);
+
+  const si = setInterval(() => {
+    if (lineIdx < lines.length - 1) { lineIdx++; stat.textContent = lines[lineIdx]; }
+    else clearInterval(si);
+  }, 950);
+
+  setTimeout(() => {
+    showScreen('device');
+    initDevice();
+  }, 6200);
+})();
+
+// ── DEVICE SELECT ──
+function initDevice() {
+  const grid = document.getElementById('device-grid');
+  grid.innerHTML = '';
+  DEVICES.forEach(dev => {
+    const btn = document.createElement('button');
+    btn.style.cssText = `
+      border-radius:14px;padding:12px 8px 10px;text-align:center;
+      background:${dev.color}12;border:1.5px solid ${dev.color}44;
+      cursor:pointer;transition:all 0.25s;position:relative;width:100%;
+    `;
+    btn.innerHTML = `
+      <div style="position:absolute;top:5px;left:5px;background:linear-gradient(135deg,#ff4444,#ff8800);border-radius:6px;padding:2px 5px;font-size:7px;color:#fff;font-weight:900;box-shadow:0 0 8px #ff444466;">-${dev.pct}%</div>
+      <div style="position:absolute;top:5px;right:5px;background:#00ff8820;border:1px solid #00ff8855;border-radius:99px;padding:1px 5px;font-size:7px;color:#00ff88;font-weight:700;">✓</div>
+      <div style="width:42px;height:42px;border-radius:50%;background:${dev.color}22;border:2px solid ${dev.color}66;display:flex;align-items:center;justify-content:center;margin:10px auto 6px;font-family:monospace;font-weight:900;font-size:13px;color:${dev.color};box-shadow:0 0 14px ${dev.color}44;">${dev.logo}</div>
+      <div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:5px;">${dev.name}</div>
+      <div style="font-size:8px;color:#555;text-decoration:line-through;">₹${dev.orig}</div>
+      <div style="font-size:13px;font-weight:900;color:${dev.color};text-shadow:0 0 10px ${dev.color}88;">₹${dev.offer}</div>
+    `;
+    btn.onmouseover = () => { btn.style.transform='scale(1.05)'; btn.style.boxShadow=`0 0 22px ${dev.color}55`; btn.style.borderColor=dev.color; };
+    btn.onmouseout  = () => { btn.style.transform='scale(1)'; btn.style.boxShadow='none'; btn.style.borderColor=`${dev.color}44`; };
+    btn.onclick = () => selectDevice(dev);
+    grid.appendChild(btn);
+  });
+  setTimeout(() => {
+    const c = document.getElementById('device-content');
+    c.style.opacity='1'; c.style.transform='translateY(0)';
+  }, 80);
+}
+
+// ── SELECT DEVICE → KEY SCREEN ──
+function selectDevice(dev) {
+  selectedDevice = dev;
+  keyAttempts = 0;
+
+  // Fill key screen
+  document.getElementById('key-dev-name').textContent = dev.name;
+  document.getElementById('key-dev-name').style.color = dev.color;
+  document.getElementById('key-photo-wrap').style.border = `2.5px solid ${dev.color}`;
+  document.getElementById('key-photo-wrap').style.boxShadow = `0 0 14px ${dev.color}66`;
+  document.getElementById('key-device-row').style.background = `${dev.color}12`;
+  document.getElementById('key-device-row').style.border = `1px solid ${dev.color}33`;
+  document.getElementById('key-offer-badge').textContent = `-${dev.pct}%`;
+  document.getElementById('key-orig-price').textContent = `₹${dev.orig}`;
+  document.getElementById('key-offer-price').textContent = `₹${dev.offer}`;
+  document.getElementById('key-offer-price').style.color = dev.color;
+  document.getElementById('key-offer-price').style.textShadow = `0 0 10px ${dev.color}99`;
+  document.getElementById('key-label').textContent = `🗝️  ${dev.name} Activation Key`;
+  const inp = document.getElementById('key-input');
+  inp.placeholder = `${dev.name.toUpperCase()}@XXXXXXXX`;
+  inp.style.borderColor = `${dev.color}55`;
+  inp.style.boxShadow = `0 0 12px ${dev.color}22`;
+  inp.value = '';
+  document.getElementById('key-error').style.display='none';
+  document.getElementById('key-scanning').style.display='none';
+
+  const btn = document.getElementById('key-btn');
+  btn.style.background=`linear-gradient(135deg,${dev.color},${dev.color}99)`;
+  btn.style.boxShadow=`0 0 22px ${dev.color}44`;
+  btn.textContent='🔓 VERIFY KEY';
+
+  document.getElementById('key-cta-orig').textContent = `₹${dev.orig}`;
+  document.getElementById('key-cta-price').textContent = `₹${dev.offer}`;
+  document.getElementById('key-cta-price').style.color = dev.color;
+  document.getElementById('key-cta-price').style.textShadow = `0 0 12px ${dev.color}`;
+  document.getElementById('key-cta-badge').textContent = `🔥 ${dev.pct}% OFF`;
+  document.getElementById('key-buy-cta').style.background=`${dev.color}0d`;
+  document.getElementById('key-buy-cta').style.border=`1px solid ${dev.color}30`;
+  document.getElementById('key-cta-btn').style.background=`linear-gradient(135deg,${dev.color},${dev.color}88)`;
+  document.getElementById('key-cta-btn').style.boxShadow=`0 0 16px ${dev.color}55`;
+
+  showScreen('key');
+  setTimeout(() => {
+    const c = document.getElementById('key-content');
+    c.style.opacity='1'; c.style.transform='translateY(0)';
+  }, 80);
+
+  inp.addEventListener('input', () => {
+    btn.style.opacity = inp.value.trim() ? '1' : '0.4';
+  });
+  inp.addEventListener('keydown', e => { if(e.key==='Enter') verifyKey(); });
+}
+
+// ── VERIFY KEY ──
+function verifyKey() {
+  if (keyAttempts >= 5 || !selectedDevice) return;
+  const inp = document.getElementById('key-input');
+  const val = inp.value.trim();
+  if (!val) return;
+
+  const scanning = document.getElementById('key-scanning');
+  const err      = document.getElementById('key-error');
+  const btn      = document.getElementById('key-btn');
+  const card     = document.getElementById('key-card');
+
+  scanning.style.display='flex';
+  err.style.display='none';
+  btn.textContent='⏳ VERIFYING...';
+  btn.style.opacity='0.6';
+
+  setTimeout(() => {
+    scanning.style.display='none';
+    if (val.toUpperCase() === selectedDevice.key.toUpperCase()) {
+      // SUCCESS → login
+      showLogin();
+    } else {
+      keyAttempts++;
+      card.classList.add('shake-anim');
+      setTimeout(() => card.classList.remove('shake-anim'), 500);
+      const msg = keyAttempts >= 5 ? '🚫 MAX ATTEMPTS — Contact @phising.attaker' : `❌ INVALID KEY — Attempt ${keyAttempts}/5`;
+      err.textContent = msg;
+      err.style.display='block';
+      inp.value='';
+      btn.textContent = keyAttempts >= 5 ? '🚫 ACCOUNT LOCKED' : '🔓 VERIFY KEY';
+      btn.style.opacity = keyAttempts >= 5 ? '0.4' : '0.4';
+      if (keyAttempts >= 5) btn.disabled = true;
+    }
+  }, 1900);
+}
+
+// ── SHOW LOGIN ──
+function showLogin() {
+  const dev = selectedDevice;
+  document.getElementById('login-dev-logo').textContent = dev.logo;
+  document.getElementById('login-dev-logo').style.background = `${dev.color}22`;
+  document.getElementById('login-dev-logo').style.border = `1px solid ${dev.color}55`;
+  document.getElementById('login-dev-logo').style.color = dev.color;
+  document.getElementById('login-dev-name').textContent = dev.name;
+  document.getElementById('login-dev-name').style.color = dev.color;
+  document.getElementById('login-device-row').style.background = `${dev.color}11`;
+  document.getElementById('login-device-row').style.border = `1px solid ${dev.color}22`;
+
+  showScreen('login');
+  setTimeout(() => {
+    const c = document.getElementById('login-content');
+    c.style.opacity='1'; c.style.transform='translateY(0) scale(1)';
+  }, 80);
+}
+
+// ── SHOW MAIN ──
+function showMain() {
+  const dev = selectedDevice;
+  document.getElementById('main-dev-subtitle').textContent = `${dev.name} • ELITE v3.0`;
+  document.getElementById('stat-dev-name').textContent = dev.name;
+  document.getElementById('stat-dev-name').style.color = dev.color;
+  document.getElementById('stat-dev-photo').style.border = `1.5px solid ${dev.color}`;
+  document.getElementById('stat-dev-photo').style.boxShadow = `0 0 8px ${dev.color}55`;
+
+  // Build section headers
+  document.querySelectorAll('.section-header').forEach(el => {
+    el.style.cssText += 'display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-left:2px;';
+  });
+  document.querySelectorAll('.section-arrow').forEach(el => {
+    const c = el.getAttribute('data-color');
+    el.style.cssText = 'display:flex;align-items:center;justify-content:center;padding:4px 0;';
+    el.innerHTML = `
+      <div style="display:flex;align-items:center;gap:6px;background:${c}12;border:1px solid ${c}30;border-radius:99px;padding:4px 14px;">
+        <div style="width:30px;height:1px;background:linear-gradient(90deg,transparent,${c}88);"></div>
+        <span style="font-size:12px;color:${c};filter:drop-shadow(0 0 4px ${c});">▼</span>
+        <div style="width:30px;height:1px;background:linear-gradient(90deg,${c}88,transparent);"></div>
+      </div>`;
+  });
+
+  // Render feature cards
+  FEATURES.forEach(f => renderCard(f));
+  updateStats();
+
+  showScreen('main');
+  setTimeout(() => {
+    const c = document.getElementById('main-content');
+    c.style.opacity='1'; c.style.transform='translateY(0)';
+  }, 100);
+}
+
+// ── RENDER CARD ──
+function renderCard(f) {
+  const card = document.getElementById('card-' + f.id);
+  const statusHTML = getStatusHTML(f);
+  card.style.cssText = `
+    border-radius:14px;padding:13px 14px;
+    background:${f.on ? f.accent+'10' : '#09091488'};
+    border:1.5px solid ${f.on ? f.accent+'50' : '#ffffff0a'};
+    box-shadow:${f.on ? `0 0 22px ${f.accent}18` : 'none'};
+    backdrop-filter:blur(12px);transition:all 0.35s;
+    display:flex;align-items:center;justify-content:space-between;
+  `;
+  card.innerHTML = `
+    <div style="flex:1;min-width:0;padding-right:12px;">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
+        <div style="width:7px;height:7px;border-radius:50%;background:${f.on ? f.accent : '#333'};box-shadow:${f.on ? `0 0 7px ${f.accent}` : 'none'};transition:all 0.3s;flex-shrink:0;"></div>
+        <span style="font-size:12px;font-weight:800;color:${f.on ? '#fff' : '#666'};letter-spacing:0.03em;transition:color 0.3s;">${f.label}</span>
+        <span style="font-size:7px;font-weight:900;letter-spacing:0.15em;padding:1px 6px;border-radius:99px;background:${f.on ? f.accent+'22' : '#ffffff08'};color:${f.on ? f.accent : '#333'};border:1px solid ${f.on ? f.accent+'44' : '#ffffff0a'};transition:all 0.3s;">${f.on ? 'ON' : 'OFF'}</span>
+      </div>
+      <div style="font-size:9px;color:#444;margin-bottom:4px;">${f.sub}</div>
+      <div style="min-height:14px;">${statusHTML}</div>
+    </div>
+    ${buildToggle(f)}
+  `;
+  // Toggle click
+  const tog = card.querySelector('.toggle-wrap');
+  if (tog) tog.onclick = () => toggleFeature(f.id);
+}
+
+function buildToggle(f) {
+  const c = f.accent;
+  const on = f.on;
+  return `
+    <button class="toggle-wrap" style="
+      width:60px;height:30px;border-radius:99px;
+      background:${on ? `linear-gradient(135deg,${c}cc,${c}77)` : '#0c0e1a'};
+      border:1.5px solid ${on ? c : '#1e2135'};
+      box-shadow:${on ? `0 0 18px ${c}88,0 0 6px ${c}44 inset` : '0 0 8px #00000055 inset'};
+      cursor:pointer;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);outline:none;position:relative;flex-shrink:0;
+    ">
+      <div style="position:absolute;top:3px;width:22px;height:22px;border-radius:50%;
+        background:${on ? '#fff' : '#2a2d40'};
+        box-shadow:${on ? `0 0 12px ${c},0 0 5px #fff,0 2px 8px ${c}88` : '0 1px 4px #000'};
+        left:${on ? 'calc(100% - 25px)' : '3px'};
+        transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);"></div>
+      <span style="position:absolute;inset:0;display:flex;align-items:center;
+        padding-left:${on ? '7px' : '25px'};font-size:7px;font-weight:900;
+        color:${on ? '#ffffffcc' : '#444'};pointer-events:none;user-select:none;transition:all 0.3s;">${on ? 'ON' : 'OFF'}</span>
+      ${on ? `<div style="position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,transparent,${c}33,transparent);animation:scanToggle 1.5s linear infinite;"></div>` : ''}
+    </button>`;
+}
+
+function getStatusHTML(f) {
+  if (!f.on) return '';
+  if (f.status === 'applying' || f.status === 'retrying') {
+    return `<div style="display:flex;align-items:center;gap:5px;">
+      <div class="spin-anim" style="width:10px;height:10px;border:1.5px solid #ffcc00;border-top-color:transparent;border-radius:50%;"></div>
+      <span class="blink-anim" style="font-size:9px;color:#ffcc00;font-weight:700;">${f.status==='retrying'?'RETRYING...':'APPLYING...'}</span>
+    </div>`;
+  }
+  if (f.status === 'applied') return `<span style="font-size:9px;color:#00ff88;font-weight:700;">✓ APPLIED</span>`;
+  if (f.status === 'failed')  return `<span class="blink-anim" style="font-size:9px;color:#ff4444;font-weight:700;">✗ FAILED — RETRYING</span>`;
+  return `<span style="font-size:9px;color:#333;">STANDBY</span>`;
+}
+
+// ── TOGGLE ──
+function toggleFeature(id) {
+  if (isApplying) return;
+  const f = FEATURES.find(x => x.id === id);
+  if (!f) return;
+  f.on = !f.on;
+  f.status = 'idle';
+  isDone = false;
+  document.getElementById('update-msg').style.display='none';
+  document.getElementById('report-box').style.display='none';
+  renderCard(f);
+  updateStats();
+  updateApplyBtn();
+}
+
+function updateStats() {
+  const active = FEATURES.filter(f => f.on).length;
+  const total  = FEATURES.length;
+  document.getElementById('stat-text').textContent = `${active}/${total} ACTIVE`;
+  document.getElementById('stat-dot').style.background = active > 0 ? '#00ff88' : '#333';
+  document.getElementById('stat-bar').style.width = `${(active/total)*100}%`;
+}
+
+function updateApplyBtn() {
+  const active = FEATURES.filter(f => f.on).length;
+  const btn = document.getElementById('apply-btn');
+  if (isApplying) {
+    btn.style.background='linear-gradient(135deg,#ffcc0022,#ff880022)';
+    btn.style.border='1.5px solid #ffcc0033';
+    btn.style.boxShadow='0 0 20px #ffcc0022';
+    btn.style.opacity='1';
+    btn.style.cursor='not-allowed';
+    btn.innerHTML=`<span style="display:flex;align-items:center;justify-content:center;gap:10px;"><span class="spin-anim" style="display:inline-block;width:14px;height:14px;border:2px solid #ffcc00;border-top-color:transparent;border-radius:50%;"></span><span style="color:#ffcc00;">APPLYING CONFIGS...</span></span>`;
+  } else if (isDone) {
+    btn.style.background='linear-gradient(135deg,#00ff88,#10b981)';
+    btn.style.border='1.5px solid #00ff8855';
+    btn.style.boxShadow='0 0 30px #00ff8844';
+    btn.style.opacity='1';
+    btn.style.cursor='pointer';
+    btn.textContent='✅ ALL CONFIGS APPLIED';
+  } else {
+    btn.style.background='linear-gradient(135deg,#00ffff,#7c3aed,#ff00ff)';
+    btn.style.border='none';
+    btn.style.boxShadow='0 0 30px #00ffff44,0 0 60px #7c3aed22';
+    btn.style.opacity = active > 0 ? '1' : '0.35';
+    btn.style.cursor  = active > 0 ? 'pointer' : 'not-allowed';
+    btn.textContent='⚡ APPLY ALL SETTINGS';
+  }
+}
+
+// ── APPLY ──
+async function handleApply() {
+  if (isApplying) return;
+  const enabled = FEATURES.filter(f => f.on);
+  if (enabled.length === 0) return;
+
+  isApplying = true;
+  isDone = false;
+  document.getElementById('update-msg').style.display='none';
+  document.getElementById('report-box').style.display='none';
+  updateApplyBtn();
+
+  // Set all to applying
+  enabled.forEach(f => { f.status='applying'; renderCard(f); });
+
+  // Process each
+  for (const feat of enabled) {
+    await sleep(3000 + rand(1200));
+    const willFail = FAIL_IDS.includes(feat.id);
+    feat.status = willFail ? 'failed' : 'applied';
+    renderCard(feat);
+  }
+
+  // Retry failed
+  await sleep(700);
+  for (const feat of enabled.filter(f => FAIL_IDS.includes(f.id))) {
+    feat.status = 'retrying';
+    renderCard(feat);
+    await sleep(2800 + rand(1000));
+    feat.status = 'applied';
+    renderCard(feat);
+  }
+
+  isApplying = false;
+  isDone = true;
+  updateApplyBtn();
+
+  // Report
+  const list = document.getElementById('report-list');
+  list.innerHTML = '';
+  FEATURES.filter(f => f.on).forEach(f => {
+    const row = document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff04;';
+    row.innerHTML=`
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div style="width:4px;height:4px;border-radius:50%;background:${f.accent};"></div>
+        <span style="font-size:9px;color:#555;">${f.label}</span>
+      </div>
+      <span style="font-size:9px;font-weight:700;color:${f.status==='applied'?'#00ff88':'#ff4444'};">
+        ${f.status==='applied'?'✓ ACTIVE':'✗ INACTIVE'}
+      </span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('report-box').style.display='block';
+
+  // Update msg after 1s
+  setTimeout(() => {
+    document.getElementById('update-msg').style.display='block';
+  }, 1000);
+}
+</script>
+</body>
 </html>
